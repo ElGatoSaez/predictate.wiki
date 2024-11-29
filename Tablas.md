@@ -1,6 +1,6 @@
 # award_categories
-mysql> SELECT * FROM award_categories;
-```+----+----------+-------------+
+```mysql> SELECT * FROM award_categories;
++----+----------+-------------+
 | id | award_id | category_id |
 +----+----------+-------------+
 |  1 |        1 |           2 |
@@ -11,20 +11,20 @@ mysql> SELECT * FROM award_categories;
 ```
 
 # awards
-mysql> SELECT * FROM awards;
+```mysql> SELECT * FROM awards;
 +----+---------------+------+-------------+
 | id | name          | year | description |
 +----+---------------+------+-------------+
 |  1 | Gotham Awards | 2025 | NULL        |
 +----+---------------+------+-------------+
 1 row in set (0.00 sec)
-
+```
 # categories
 Las primeras 24 categorías corresponden a las categorías de los Academy Awards.
 Si se añaden más corresponderán a aquellas propias de los premios. 
 TODO: saber cuáles son oscars
 
-mysql> SELECT * FROM categories;
+```mysql> SELECT * FROM categories;
 +----+---------------------------------+
 | id | name                            |
 +----+---------------------------------+
@@ -54,18 +54,18 @@ mysql> SELECT * FROM categories;
 | 24 | Best Casting                    |
 +----+---------------------------------+
 24 rows in set (0.00 sec)
-
+```
 # films
-mysql> SELECT * FROM films;
+```mysql> SELECT * FROM films;
 +----+--------------------------------+
 | id | title                          |
 +----+--------------------------------+
 |  1 | Anora                          |
 |  2 | All We Imagine as Light        |
 +----+--------------------------------+
-
+```
 # people
-mysql> SELECT * FROM people;
+```mysql> SELECT * FROM people;
 +----+-----------------+----------+
 | id | name            | role     |
 +----+-----------------+----------+
@@ -86,9 +86,9 @@ mysql> DESCRIBE people;
 | role  | enum('director','actor','actress','other') | NO   |     | NULL    |                |
 +-------+--------------------------------------------+------+-----+---------+----------------+
 3 rows in set (0.00 sec)
-
+```
 # records
-
+```
 mysql> SELECT * FROM records;
 +----+-------------------+---------+-----------+------------+---------------+-----------+----------------+
 | id | award_category_id | film_id | person_id | type       | source        | predice_a | predicted_rank |
@@ -100,10 +100,10 @@ mysql> SELECT * FROM records;
 |  6 |                 1 |       5 |         5 | nomination | Gotham Awards |      NULL |           NULL |
 | 17 |                 2 |       6 |      NULL | nomination | Gotham Awards |      NULL |           NULL |
 | 18 |                 2 |       7 |      NULL | nomination | Gotham Awards |      NULL |           NULL |
-
+```
 
 ## Utilidades
-SELECT 
+```SELECT 
     r.id,
     c.name AS category_name,
     f.title AS film_title,
@@ -118,9 +118,9 @@ LEFT JOIN categories c ON ac.category_id = c.id
 LEFT JOIN films f ON r.film_id = f.id
 LEFT JOIN people p ON r.person_id = p.id
 LEFT JOIN awards a ON r.predice_a = a.id;
-
+```
 traduce a
-
+```
 +----+---------------------------------+--------------------------------+-----------------+------------+---------------+----------------------+----------------+
 | id | category_name                   | film_title                     | person_name     | type       | source        | predicted_award_name | predicted_rank |
 +----+---------------------------------+--------------------------------+-----------------+------------+---------------+----------------------+----------------+
@@ -131,4 +131,4 @@ traduce a
 |  6 | Best Director                   | Nickel Boys                    | RaMell Ross     | nomination | Gotham Awards | NULL                 |           NULL |
 | 17 | Best Documentary Feature Film   | Dahomey                        | NULL            | nomination | Gotham Awards | NULL                 |           NULL |
 | 18 | Best Documentary Feature Film   | Intercepted                    | NULL            | nomination | Gotham Awards | NULL  
-
+```
