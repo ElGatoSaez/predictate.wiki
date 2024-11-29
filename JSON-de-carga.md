@@ -1,0 +1,1 @@
+Información sobre los json de carga
