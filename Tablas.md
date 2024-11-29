@@ -7,7 +7,8 @@ mysql> SELECT * FROM award_categories;
 |  2 |        1 |          19 |
 |  3 |        1 |          20 |
 |  4 |        1 |           1 |
-+----+----------+-------------+```
++----+----------+-------------+
+```
 
 # awards
 mysql> SELECT * FROM awards;
