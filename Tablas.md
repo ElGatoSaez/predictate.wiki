@@ -100,6 +100,21 @@ mysql> SELECT * FROM records;
 |  6 |                 1 |       5 |         5 | nomination | Gotham Awards |      NULL |           NULL |
 | 17 |                 2 |       6 |      NULL | nomination | Gotham Awards |      NULL |           NULL |
 | 18 |                 2 |       7 |      NULL | nomination | Gotham Awards |      NULL |           NULL |
+
+mysql> DESCRIBE records;
++-------------------+------------------------------------------+------+-----+---------+----------------+
+| Field             | Type                                     | Null | Key | Default | Extra          |
++-------------------+------------------------------------------+------+-----+---------+----------------+
+| id                | int                                      | NO   | PRI | NULL    | auto_increment |
+| award_category_id | int                                      | NO   | MUL | NULL    |                |
+| film_id           | int                                      | YES  | MUL | NULL    |                |
+| person_id         | int                                      | YES  | MUL | NULL    |                |
+| type              | enum('nomination','winner','prediction') | NO   |     | NULL    |                |
+| source            | varchar(255)                             | NO   |     | NULL    |                |
+| predice_a         | int                                      | YES  | MUL | NULL    |                |
+| predicted_rank    | tinyint                                  | YES  |     | NULL    |                |
++-------------------+------------------------------------------+------+-----+---------+----------------+
+8 rows in set (0.00 sec)
 ```
 
 ## Utilidades
